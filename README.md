@@ -39,9 +39,9 @@ CinemaSys là hệ thống Quản lý Rạp chiếu phim toàn diện (Full-stac
 ## 🛠 Hướng Dẫn Cài Đặt (Installation)
 
 ### 1. Yêu cầu hệ thống (Prerequisites)
-- [Python 3.11+](https://www.python.org/)
-- [Node.js 18+](https://nodejs.org/)
-- [PostgreSQL 14+](https://www.postgresql.org/)
+- [Python 3.14+](https://www.python.org/)
+- [Node.js 24+](https://nodejs.org/)
+- [PostgreSQL 16](https://www.postgresql.org/)
 - [Redis 6+](https://redis.io/)
 - Frappe Bench CLI.
 
