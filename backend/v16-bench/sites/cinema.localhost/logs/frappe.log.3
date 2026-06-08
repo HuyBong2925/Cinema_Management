@@ -1,0 +1,1450 @@
+2026-05-30 15:19:49,137 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:49,809 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:49,833 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:50,446 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:50,470 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:52,255 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:52,272 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:52,827 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:19:52,846 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:20:16,839 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:20:16,858 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:20:18,253 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:20:18,271 ERROR frappe Could not take error snapshot: current transaction is aborted, commands ignored until end of transaction block
+
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.pos_api.get_pos_showtimes'}
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/app.py", line 121, in application
+    response = frappe.api.handle(request)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/__init__.py", line 63, in handle
+    data = endpoint(**arguments)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/api/v1.py", line 40, in handle_rpc_call
+    return frappe.handler.handle()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 53, in handle
+    data = execute_cmd(cmd)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/handler.py", line 86, in execute_cmd
+    return frappe.call(method, **frappe.form_dict)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1129, in call
+    return fn(*args, **newargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/cinema_management/cinema_management/api/pos_api.py", line 75, in get_pos_showtimes
+    showtimes = frappe.get_all(
+        "Showtime",
+    ...<2 lines>...
+        order_by="start_time asc"
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1387, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/__init__.py", line 1362, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedFunction: operator does not exist: timestamp without time zone ~~* unknown
+LINE 1: ...base_price" FROM "tabShowtime" WHERE "start_time" ILIKE '202...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 125, in log_error_snapshot
+    log_error(title=str(exception), defer_insert=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/utils/error.py", line 64, in log_error
+    error_log = frappe.get_doc(
+    	doctype="Error Log",
+    ...<5 lines>...
+    	metadata=metadata,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/utils/__init__.py", line 224, in wrapper
+    return func(*args, **kw)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 111, in get_doc
+    return get_doc_from_dict(kwargs)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/document.py", line 140, in get_doc_from_dict
+    if controller := get_controller(data["doctype"]):
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 92, in get_controller
+    site_controllers[doctype] = import_controller(doctype)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/model/base_document.py", line 103, in import_controller
+    doctype_info = frappe.db.get_value("DocType", doctype, ("module", "custom", "is_tree"), as_dict=True)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 564, in get_value
+    result = self.get_values(
+    	doctype,
+    ...<13 lines>...
+    	wait=wait,
+    )
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 680, in get_values
+    out = query.run(as_dict=as_dict, debug=debug, update=update, run=run, pluck=pluck)
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/postgres/database.py", line 234, in sql
+    return super().sql(modify_query(query), modify_values(values), *args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 272, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/ngovanhuy/Cinema_Management/backend/v16-bench/apps/frappe/frappe/database/database.py", line 372, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InFailedSqlTransaction: current transaction is aborted, commands ignored until end of transaction block
+
+2026-05-30 15:20:30,426 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:20:30,445 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:20:33,036 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:20:33,054 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:20:39,091 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:20:39,112 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:36,120 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pku2t8e78', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:37,875 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:38,779 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:40,773 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk73jt950', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:42,348 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk73jt950', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:48,524 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pku2t8e78', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:54,560 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk73jt950', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:56,106 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk73jt950', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:57,983 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:58,623 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:30:59,237 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pku2t8e78', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:31:01,806 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:26,743 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:31,305 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:31,908 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:32,765 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pku2t8e78', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:33,742 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': '9pk5tr8u39', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:37,053 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:32:41,134 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p77cvn84ha', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-30 15:35:19,114 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:35:19,149 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:35:33,491 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:35:33,531 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:35:50,553 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:35:50,585 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.customer_api.get_my_tickets'}
+2026-05-30 15:43:07,985 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_id': 'p77cvn84ha', 'selected_seats': '["i2fg5c4lve"]', 'concessions': '[]', 'cmd': 'cinema_management.api.pos_api.create_pos_order'}
+2026-05-30 15:43:17,528 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_id': 'p77cvn84ha', 'selected_seats': '["i2fg5c4lve"]', 'concessions': '[]', 'cmd': 'cinema_management.api.pos_api.create_pos_order'}
+2026-05-30 16:36:34,402 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 16:36:34,417 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 16:36:52,746 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 16:36:52,763 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 16:37:58,416 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 16:37:58,434 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-30 18:56:52,689 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p76bf10ro1', 'seats': ['i2mu5cenom', 'i2mibiuu76'], 'products': [], 'cmd': 'cinema_management.api.customer_api.create_order'}
+2026-05-30 21:48:29,292 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'p76bf10ro1', 'cmd': 'cinema_management.api.customer_api.release_my_seat_locks'}
+2026-05-30 22:46:04,148 ERROR frappe Error while inserting deferred Error Log record: value too long for type character varying(140)
+
+Site: cinema.localhost
+Form Dict: {}
+2026-05-31 02:07:43,924 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2925@gmail.com', 'otp_code': 'sdsdfd', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 02:08:23,727 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2925@gmail.com', 'otp_code': '158030', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 02:08:30,194 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2925@gmail.com', 'otp_code': '158030', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 02:11:30,413 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2529@gmail.com', 'otp_code': '434344', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 02:12:03,716 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2925@gmail.com', 'otp_code': '527810', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 02:14:39,719 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'email': 'anhtuyett2925@gmail.com', 'otp_code': '856589', 'cmd': 'cinema_management.api.auth_api.verify_otp'}
+2026-05-31 10:30:38,015 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'c56ev1mr2h', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-31 10:30:39,182 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'c56opas4dh', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-31 10:30:39,638 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'c564cpv9qu', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-31 10:30:40,477 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'c56ldvi67f', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-31 10:30:41,200 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'showtime_name': 'c566uu2j0v', 'cmd': 'cinema_management.api.customer_api.get_seat_map'}
+2026-05-31 11:26:10,488 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 11:26:10,508 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 11:26:34,399 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 11:26:34,431 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 11:41:28,432 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'name': 'p738l38mbg', 'cmd': 'cinema_management.api.admin_api.delete_movie'}
+2026-05-31 11:44:04,366 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'name': 'p738l38mbg', 'cmd': 'cinema_management.api.admin_api.delete_movie'}
+2026-05-31 13:09:42,776 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'movie_name': 'ca016g94nm', 'cmd': 'cinema_management.api.customer_api.get_showtimes'}
+2026-05-31 13:13:30,120 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.admin_api.get_analytics_data'}
+2026-05-31 13:13:30,156 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.admin_api.get_analytics_data'}
+2026-05-31 13:13:33,671 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 13:13:33,703 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 13:13:35,500 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 13:13:35,529 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'fields': ['name', 'room_name'], 'limit_page_length': 20}
+2026-05-31 13:13:36,299 ERROR frappe New Exception collected in error log
+Site: cinema.localhost
+Form Dict: {'cmd': 'cinema_management.api.admin_api.get_analytics_data'}

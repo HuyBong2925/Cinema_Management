@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cinemaPrimary: #0f172a; /* Slate 900 for dark movie feel */
+  --color-cinemaAccent: #eab308; /* Yellow 500 for popcorn/accent */
+}
+
+body {
+  @apply bg-cinemaPrimary text-white;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

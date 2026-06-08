@@ -1,0 +1,21 @@
+{
+    "frappe": {
+        "resolution": {
+            "commit_hash": null,
+            "branch": null
+        },
+        "required": [],
+        "idx": 1,
+        "version": "16.19.0"
+    },
+    "cinema_management": {
+        "is_repo": true,
+        "resolution": {
+            "commit_hash": "979d2611caa96b7a092f7538b8a9ff276b7050c9",
+            "branch": "version-16"
+        },
+        "required": [],
+        "idx": 2,
+        "version": "0.0.1"
+    }
+}

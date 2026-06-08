@@ -1,0 +1,42 @@
+# Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+
+# Python / Frappe
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+backend/v16-bench/env/
+backend/v16-bench/logs/
+backend/v16-bench/sites/cinema.localhost/public/files/
+backend/v16-bench/sites/cinema.localhost/private/backups/
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+.cursorrules
+.gemini/
