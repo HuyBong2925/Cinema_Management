@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-29 12:29:07.561549",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "tmdb_id",
+  "description",
+  "duration",
+  "release_date",
+  "poster_url",
+  "trailer_url",
+  "age_restriction",
+  "language",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tmdb_id",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "TMDB ID"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Duration (mins)"
+  },
+  {
+   "fieldname": "release_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Release Date"
+  },
+  {
+   "fieldname": "poster_url",
+   "fieldtype": "Data",
+   "label": "Poster URL"
+  },
+  {
+   "fieldname": "trailer_url",
+   "fieldtype": "Data",
+   "label": "Trailer URL"
+  },
+  {
+   "fieldname": "age_restriction",
+   "fieldtype": "Select",
+   "label": "Age Restriction",
+   "options": "P\nK\nT13\nT16\nT18"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language"
+  },
+  {
+   "default": "S\u1eafp chi\u1ebfu",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "S\u1eafp chi\u1ebfu\n\u0110ang chi\u1ebfu\nNg\u1eebng chi\u1ebfu"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-29 12:29:07.561549",
+ "modified_by": "Administrator",
+ "module": "Cinema Management",
+ "name": "Movie",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-29 12:29:08.107786",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "product_name",
+  "price",
+  "stock_quantity",
+  "min_stock_alert",
+  "is_combo",
+  "combo_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Product Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "stock_quantity",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Stock Quantity",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "min_stock_alert",
+   "fieldtype": "Int",
+   "label": "Min Stock Alert"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_combo",
+   "fieldtype": "Check",
+   "label": "Is Combo"
+  },
+  {
+   "depends_on": "eval:doc.is_combo==1",
+   "fieldname": "combo_items",
+   "fieldtype": "Table",
+   "label": "Combo Items",
+   "options": "Product Bundle Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-01 09:27:57.293792",
+ "modified_by": "Administrator",
+ "module": "Cinema Management",
+ "name": "Product",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
