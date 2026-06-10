@@ -1976,6 +1976,20 @@ def save_auto_schedule(payload):
             doc.end_time = st.get("end_time")
             doc.base_price = st.get("base_price")
             doc.insert(ignore_permissions=True)
+            
+            # Generate seats
+            room_seats = frappe.get_all("Cinema Seat", filters={"room": doc.room})
+            for r_seat in room_seats:
+                s_doc = frappe.get_doc(
+                    {
+                        "doctype": "Showtime Seat",
+                        "showtime": doc.name,
+                        "seat": r_seat.name,
+                        "status": "Empty",
+                    }
+                )
+                s_doc.insert(ignore_permissions=True)
+                
             count += 1
             
         return {"status": "success", "message": f"Đã tự động lưu thành công {count} suất chiếu!"}
