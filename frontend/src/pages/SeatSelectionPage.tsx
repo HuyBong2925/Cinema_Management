@@ -8,6 +8,7 @@ import { io } from 'socket.io-client';
 const SeatSelectionPage: React.FC = () => {
   const { showtimeId } = useParams<{ showtimeId: string }>();
   const [seats, setSeats] = useState<any[]>([]);
+  const [showtimeInfo, setShowtimeInfo] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedSeats, setSelectedSeats] = useState<any[]>([]);
@@ -27,10 +28,18 @@ const SeatSelectionPage: React.FC = () => {
         // Release abandoned seats first
         await api.get('/api/method/cinema_management.api.customer_api.cancel_my_pending_orders', { params: { showtime_name: showtimeId } });
         
-        const data = await fetchSeatMap(showtimeId);
-        setSeats(data);
+        // Fetch showtime info and seat map in parallel
+        const [seatsData, infoRes] = await Promise.all([
+          fetchSeatMap(showtimeId),
+          api.get('/api/method/cinema_management.api.customer_api.get_showtime_info', { params: { showtime_name: showtimeId } })
+        ]);
+        
+        setSeats(seatsData);
+        if (infoRes && (infoRes as any).status === 'success') {
+          setShowtimeInfo((infoRes as any).data);
+        }
       } catch (err: any) {
-        setError(err.message || 'Lỗi khi tải sơ đồ ghế');
+        setError(err.message || 'Lỗi khi tải dữ liệu');
       } finally {
         setLoading(false);
       }
@@ -193,9 +202,17 @@ const SeatSelectionPage: React.FC = () => {
           <div className="bg-gray-800 p-6 rounded-xl sticky top-24 border border-gray-700">
             <h3 className="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Thông tin vé</h3>
             <div className="space-y-4 mb-6">
-              <div className="flex justify-between">
+              <div className="flex flex-col gap-1 mb-2 border-b border-gray-700/50 pb-3">
                 <span className="text-gray-400">Suất chiếu:</span>
-                <span className="font-bold text-right">{showtimeId}</span>
+                {showtimeInfo ? (
+                  <>
+                    <span className="font-bold text-lg text-cyan-400">{showtimeInfo.movie}</span>
+                    <span className="font-bold text-yellow-400">{new Date(showtimeInfo.start_time).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'})} - {new Date(showtimeInfo.start_time).toLocaleDateString('vi-VN')}</span>
+                    <span className="text-gray-400 text-sm">Phòng: <span className="font-bold text-white">{showtimeInfo.room}</span></span>
+                  </>
+                ) : (
+                  <span className="font-bold text-right">{showtimeId}</span>
+                )}
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-400">Ghế chọn:</span>

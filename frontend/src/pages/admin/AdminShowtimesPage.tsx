@@ -16,7 +16,7 @@ const AdminShowtimesPage: React.FC = () => {
   const [editModal, setEditModal] = useState(false);
   
   // Tabs for Creation Modal
-  const [activeTab, setActiveTab] = useState<'by_movie' | 'by_time'>('by_movie');
+  const [activeTab, setActiveTab] = useState<'by_movie' | 'by_time' | 'by_auto'>('by_movie');
   
   // MODE 1: Lên lịch theo Phim
   const [m1Movie, setM1Movie] = useState('');
@@ -32,6 +32,14 @@ const AdminShowtimesPage: React.FC = () => {
   const [m2EndTime, setM2EndTime] = useState('21:00');
   const [m2BasePrice, setM2BasePrice] = useState(60000);
   const [m2RoomMap, setM2RoomMap] = useState<Record<string, string>>({});
+
+  // MODE 3: Lên lịch Tự động (Auto Schedule)
+  const [m3StartDate, setM3StartDate] = useState('');
+  const [m3EndDate, setM3EndDate] = useState('');
+  const [m3BasePrice, setM3BasePrice] = useState(60000);
+  const [m3Demands, setM3Demands] = useState<Record<string, number>>({});
+  const [m3PreviewData, setM3PreviewData] = useState<any[]>([]);
+  const [m3Warning, setM3Warning] = useState<string>('');
 
   // EDIT STATE
   const [editShowtimeId, setEditShowtimeId] = useState('');
@@ -73,6 +81,8 @@ const AdminShowtimesPage: React.FC = () => {
       setM1StartDate(localISOTime);
       setM1EndDate(localISOTime);
       setM2Date(localISOTime);
+      setM3StartDate(localISOTime);
+      setM3EndDate(localISOTime);
     } catch (err) {
       console.error(err);
     }
@@ -83,13 +93,36 @@ const AdminShowtimesPage: React.FC = () => {
   }, []);
 
   // Helpers for Mode 1
-  const addTimeSlot = () => setM1TimeSlots([...m1TimeSlots, {start: '12:00', end: '14:00'}]);
+  const getMovieDuration = (movieName: string) => {
+    const mov = movies.find(m => m.name === movieName);
+    return mov?.duration || 120;
+  };
+
+  const calculateEndTime = (startTimeStr: string, durationMins: number) => {
+    if (!startTimeStr) return '';
+    const [h, m] = startTimeStr.split(':').map(Number);
+    const date = new Date();
+    date.setHours(h, m + durationMins, 0, 0);
+    return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+  };
+
+  const addTimeSlot = () => setM1TimeSlots([...m1TimeSlots, {start: '12:00', end: calculateEndTime('12:00', getMovieDuration(m1Movie))}]);
   const updateTimeSlot = (idx: number, field: 'start'|'end', val: string) => {
     const newSlots = [...m1TimeSlots];
     newSlots[idx][field] = val;
+    if (field === 'start') {
+        newSlots[idx].end = calculateEndTime(val, getMovieDuration(m1Movie));
+    }
     setM1TimeSlots(newSlots);
   };
   const removeTimeSlot = (idx: number) => setM1TimeSlots(m1TimeSlots.filter((_, i) => i !== idx));
+
+  useEffect(() => {
+    if (m1Movie && m1TimeSlots.length > 0) {
+      const duration = getMovieDuration(m1Movie);
+      setM1TimeSlots(slots => slots.map(s => ({...s, end: calculateEndTime(s.start, duration)})));
+    }
+  }, [m1Movie, movies]);
 
   // Submit Mode 1 (Batch by Movie)
   const submitMode1 = async () => {
@@ -133,7 +166,7 @@ const AdminShowtimesPage: React.FC = () => {
 
   // Submit Mode 2 (Batch by Time)
   const submitMode2 = async () => {
-    if(!m2Date || !m2StartTime || !m2EndTime) {
+    if(!m2Date || !m2StartTime) {
       return alert("Vui lòng nhập đủ ngày và khung giờ.");
     }
     
@@ -147,13 +180,74 @@ const AdminShowtimesPage: React.FC = () => {
       const payload = {
         date: m2Date,
         start_time: m2StartTime,
-        end_time: m2EndTime,
         base_price: m2BasePrice,
         room_movie_map: mappings
       };
       const res: any = await api.post('/api/method/cinema_management.api.admin_api.batch_create_showtimes_by_time', { payload: JSON.stringify(payload) });
       alert(res.message);
       setShowModal(false);
+      loadData();
+    } catch (err: any) {
+      alert("Lỗi: " + (err.response?.data?.message || err.message));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Submit Mode 3 (Auto Schedule Preview & Save)
+  const fetchPreview = async () => {
+    if (!m3StartDate || !m3EndDate) return alert("Vui lòng nhập Từ ngày và Đến ngày");
+    if (new Date(m3StartDate) > new Date(m3EndDate)) return alert("Từ ngày không thể lớn hơn Đến ngày");
+    
+    const demands = Object.keys(m3Demands).filter(k => m3Demands[k] > 0).map(k => ({
+      movie: k,
+      demand: m3Demands[k]
+    }));
+    
+    if (demands.length === 0) return alert("Vui lòng nhập số suất chiếu cho ít nhất 1 phim");
+    
+    setSubmitting(true);
+    try {
+      const payload = {
+        start_date: m3StartDate,
+        end_date: m3EndDate,
+        base_price: m3BasePrice,
+        movie_demands: demands
+      };
+      const res: any = await api.post('/api/method/cinema_management.api.admin_api.preview_auto_schedule', { payload: JSON.stringify(payload) });
+      
+      let previewData = [];
+      let warning = "";
+      if (Array.isArray(res)) {
+         previewData = res;
+      } else if (res && res.showtimes) {
+         previewData = res.showtimes;
+         warning = res.warning || "";
+      } else {
+         previewData = res?.data || [];
+      }
+      
+      setM3PreviewData(previewData);
+      setM3Warning(warning);
+      if (previewData.length > 0) {
+        setSelectedDate(m3StartDate);
+      }
+    } catch (err: any) {
+      alert("Lỗi: " + (err.response?.data?.message || err.message));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const saveAutoSchedule = async () => {
+    if (m3PreviewData.length === 0) return alert("Chưa có dữ liệu preview");
+    
+    setSubmitting(true);
+    try {
+      const res: any = await api.post('/api/method/cinema_management.api.admin_api.save_auto_schedule', { payload: JSON.stringify(m3PreviewData) });
+      alert(res.message);
+      setShowModal(false);
+      setM3PreviewData([]);
       loadData();
     } catch (err: any) {
       alert("Lỗi: " + (err.response?.data?.message || err.message));
@@ -266,8 +360,12 @@ const AdminShowtimesPage: React.FC = () => {
     groupedByMovie[k].sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime());
   });
 
-  const renderTimelineChart = (targetDate: string, onEditClick: (st: any) => void, isCompact: boolean = false) => {
-    const targetShowtimes = showtimes.filter(st => st.start_time.startsWith(targetDate));
+  const renderTimelineChart = (targetDate: string, onEditClick: (st: any) => void, isCompact: boolean = false, customData?: any[]) => {
+    let dataSource = showtimes;
+    if (customData) {
+      dataSource = [...showtimes, ...customData];
+    }
+    const targetShowtimes = dataSource.filter(st => st.start_time.startsWith(targetDate));
     return (
       <div className={`overflow-x-auto ${isCompact ? 'pb-2' : 'pb-4'}`}>
         <div className="min-w-[1000px] relative">
@@ -325,14 +423,19 @@ const AdminShowtimesPage: React.FC = () => {
                         if (leftPercent + widthPercent > 100) widthPercent = 100 - leftPercent;
                         if (leftPercent >= 100 || widthPercent <= 0) return null;
 
+                        const isExisting = customData && !st.name.startsWith('tmp_');
                         return (
                           <div 
                             key={st.name} 
-                            className="absolute top-1 bottom-1 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-md border border-cyan-400/50 shadow flex items-center px-1 cursor-pointer hover:from-cyan-500 hover:to-blue-500 transition-colors group"
+                            className={`absolute top-1 bottom-1 rounded-md border shadow flex items-center px-1 cursor-pointer transition-colors group ${
+                              isExisting 
+                                ? 'bg-gray-700/80 border-gray-500/50 hover:bg-gray-600' 
+                                : 'bg-gradient-to-r from-cyan-600 to-blue-600 border-cyan-400/50 hover:from-cyan-500 hover:to-blue-500'
+                            }`}
                             style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
                             onClick={() => onEditClick(st)}
                           >
-                            <div className={`truncate ${isCompact ? 'text-[10px]' : 'text-xs'} font-bold text-white w-full text-center`}>
+                            <div className={`truncate ${isCompact ? 'text-[10px]' : 'text-xs'} font-bold ${isExisting ? 'text-gray-300' : 'text-white'} w-full text-center`}>
                               {st.movie_title}
                             </div>
                             {/* Tooltip */}
@@ -529,6 +632,12 @@ const AdminShowtimesPage: React.FC = () => {
               >
                 🕒 Lên Lịch Theo Giờ (Trám Chỗ Trống)
               </button>
+              <button 
+                onClick={() => setActiveTab('by_auto')} 
+                className={`flex-1 py-4 text-center font-bold transition-colors ${activeTab === 'by_auto' ? 'text-purple-400 border-b-2 border-purple-400 bg-purple-400/5' : 'text-gray-500 hover:text-gray-300'}`}
+              >
+                🤖 Tự Động Rải Lịch
+              </button>
             </div>
 
             <div className="p-8">
@@ -575,7 +684,7 @@ const AdminShowtimesPage: React.FC = () => {
                         <div key={idx} className="flex gap-4 items-center">
                           <input type="time" value={slot.start} onChange={e => updateTimeSlot(idx, 'start', e.target.value)} className="flex-1 bg-black border border-gray-700 p-2 rounded text-white focus:border-cinemaAccent outline-none" />
                           <span className="text-gray-500">-</span>
-                          <input type="time" value={slot.end} onChange={e => updateTimeSlot(idx, 'end', e.target.value)} className="flex-1 bg-black border border-gray-700 p-2 rounded text-white focus:border-cinemaAccent outline-none" />
+                          <input type="time" value={slot.end} readOnly className="flex-1 bg-black/50 border border-gray-800 p-2 rounded text-gray-500 outline-none cursor-not-allowed" title="Tự động tính theo thời lượng phim" />
                           {m1TimeSlots.length > 1 && (
                             <button onClick={() => removeTimeSlot(idx)} className="text-red-500 hover:text-red-400 p-2">✕</button>
                           )}
@@ -598,7 +707,7 @@ const AdminShowtimesPage: React.FC = () => {
                     <strong>Chiến thuật Trám chỗ:</strong> Chọn 1 khung giờ Vàng (VD: 19h tối nay) và quyết định nhanh xem mỗi rạp sẽ chiếu phim gì để lấp đầy toàn bộ các rạp.
                   </div>
 
-                  <div className="grid grid-cols-3 gap-6 mb-6">
+                  <div className="grid grid-cols-2 gap-6 mb-6">
                     <div>
                       <label className="block text-gray-400 text-sm mb-1 font-bold">Ngày chiếu</label>
                       <input type="date" value={m2Date} onChange={e => setM2Date(e.target.value)} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-cyan-400 outline-none" />
@@ -607,11 +716,7 @@ const AdminShowtimesPage: React.FC = () => {
                       <label className="block text-gray-400 text-sm mb-1 font-bold">Giờ bắt đầu</label>
                       <input type="time" value={m2StartTime} onChange={e => setM2StartTime(e.target.value)} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-cyan-400 outline-none" />
                     </div>
-                    <div>
-                      <label className="block text-gray-400 text-sm mb-1 font-bold">Giờ kết thúc</label>
-                      <input type="time" value={m2EndTime} onChange={e => setM2EndTime(e.target.value)} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-cyan-400 outline-none" />
-                    </div>
-                    <div className="col-span-3">
+                    <div className="col-span-2">
                       <label className="block text-gray-400 text-sm mb-1 font-bold">Giá vé cơ bản (VNĐ) cho toàn bộ suất chiếu này</label>
                       <input type="number" value={m2BasePrice} onChange={e => setM2BasePrice(Number(e.target.value))} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-cyan-400 outline-none" />
                     </div>
@@ -654,6 +759,114 @@ const AdminShowtimesPage: React.FC = () => {
                   <div className="flex justify-end">
                     <button onClick={submitMode2} disabled={submitting} className="bg-cyan-500 hover:bg-cyan-400 text-black px-8 py-4 rounded-xl font-black text-lg transition-all w-full shadow-[0_0_15px_rgba(34,211,238,0.3)]">
                       {submitting ? 'Đang xếp lịch...' : 'LƯU HÀNG LOẠT (THEO GIỜ)'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'by_auto' && (
+                <div className="animate-fade-in">
+                  <div className="bg-purple-500/10 border border-purple-500/30 p-4 rounded-xl mb-6 text-sm text-purple-200">
+                    <strong>🤖 Lịch Trình Thông Minh:</strong> Chỉ định số lượng suất chiếu mong muốn cho mỗi phim trong ngày. Hệ thống sẽ tự động xếp phòng và giờ chiếu, ưu tiên rải phim có số lượng suất cao vào các khung Giờ Vàng (18:00 - 22:00).
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-6 mb-6">
+                    <div>
+                      <label className="block text-gray-400 text-sm mb-1 font-bold">Từ ngày</label>
+                      <input type="date" value={m3StartDate} onChange={e => setM3StartDate(e.target.value)} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-purple-500 outline-none" />
+                    </div>
+                    <div>
+                      <label className="block text-gray-400 text-sm mb-1 font-bold">Đến ngày</label>
+                      <input type="date" value={m3EndDate} onChange={e => setM3EndDate(e.target.value)} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-purple-500 outline-none" />
+                    </div>
+                    <div>
+                      <label className="block text-gray-400 text-sm mb-1 font-bold">Giá vé cơ bản (VNĐ)</label>
+                      <input type="number" value={m3BasePrice} onChange={e => setM3BasePrice(Number(e.target.value))} className="w-full bg-black border border-gray-700 p-2 rounded-lg text-white focus:border-purple-500 outline-none" />
+                    </div>
+                  </div>
+
+                  <div className="mb-6 bg-black/40 p-4 rounded-xl border border-gray-800">
+                    <label className="block text-gray-300 text-sm mb-4 font-bold border-b border-gray-800 pb-2">Đăng Ký Số Suất Chiếu Mỗi Ngày</label>
+                    
+                    {/* ĐANG CHIẾU */}
+                    <h3 className="font-bold text-green-400 mb-3 mt-2 flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>Phim Đang Chiếu</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                      {movies.filter(m => m.status === 'Đang chiếu').map(m => (
+                        <div key={m.name} className="flex items-center justify-between p-3 bg-gray-900 border border-gray-800 rounded-lg hover:border-green-500/50 transition-colors">
+                          <div className="flex items-center gap-3 w-2/3">
+                             <img src={m.poster_url || 'https://via.placeholder.com/40x60'} alt={m.title} className="w-10 h-14 object-cover rounded shadow" />
+                             <div className="font-bold text-sm truncate">{m.title}</div>
+                          </div>
+                          <div className="w-1/3 flex items-center">
+                             <input 
+                               type="number" 
+                               min="0"
+                               placeholder="0"
+                               value={m3Demands[m.name] || ''}
+                               onChange={(e) => setM3Demands({...m3Demands, [m.name]: Number(e.target.value)})}
+                               className="w-full bg-black border border-gray-700 p-2 rounded text-center font-bold focus:border-green-500 outline-none" 
+                             />
+                             <span className="text-gray-500 text-xs ml-2">suất</span>
+                          </div>
+                        </div>
+                      ))}
+                      {movies.filter(m => m.status === 'Đang chiếu').length === 0 && <div className="text-gray-500 text-sm italic">Không có phim nào đang chiếu</div>}
+                    </div>
+
+                    {/* SẮP CHIẾU */}
+                    <h3 className="font-bold text-yellow-400 mb-3 mt-6 flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-yellow-500"></span>Phim Sắp Chiếu</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {movies.filter(m => m.status === 'Sắp chiếu').map(m => (
+                        <div key={m.name} className="flex items-center justify-between p-3 bg-gray-900 border border-gray-800 rounded-lg hover:border-yellow-500/50 transition-colors opacity-80 hover:opacity-100">
+                          <div className="flex items-center gap-3 w-2/3">
+                             <img src={m.poster_url || 'https://via.placeholder.com/40x60'} alt={m.title} className="w-10 h-14 object-cover rounded shadow" />
+                             <div className="font-bold text-sm truncate text-gray-300">{m.title}</div>
+                          </div>
+                          <div className="w-1/3 flex items-center">
+                             <input 
+                               type="number" 
+                               min="0"
+                               placeholder="0"
+                               value={m3Demands[m.name] || ''}
+                               onChange={(e) => setM3Demands({...m3Demands, [m.name]: Number(e.target.value)})}
+                               className="w-full bg-black border border-gray-700 p-2 rounded text-center font-bold focus:border-yellow-500 outline-none" 
+                             />
+                             <span className="text-gray-500 text-xs ml-2">suất</span>
+                          </div>
+                        </div>
+                      ))}
+                      {movies.filter(m => m.status === 'Sắp chiếu').length === 0 && <div className="text-gray-500 text-sm italic">Không có phim nào sắp chiếu</div>}
+                    </div>
+                  </div>
+
+                  {m3Warning && (
+                    <div className="mb-6 bg-red-900/30 border border-red-500/50 p-4 rounded-xl text-red-200 animate-fade-in flex items-start gap-3">
+                      <span className="text-xl">⚠️</span>
+                      <div>
+                        <strong>{m3Warning}</strong>
+                        <p className="text-sm opacity-80 mt-1">Admin hãy cân nhắc giảm bớt số suất chiếu yêu cầu hoặc tăng số lượng phòng chiếu lên để đáp ứng.</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {m3PreviewData.length > 0 && (
+                    <div className="mb-6 bg-black/50 border border-purple-500/30 rounded-xl p-4">
+                      <div className="flex justify-between items-center mb-4 border-b border-gray-800 pb-2">
+                        <h3 className="font-bold text-purple-400">Bản Xem Trước (Preview) - Tự động lên lịch</h3>
+                        <div className="text-sm text-gray-400">Xem ngày: <span className="text-white font-bold">{selectedDate}</span> (Dùng thanh công cụ ở ngoài để đổi ngày)</div>
+                      </div>
+                      <div className="opacity-90">
+                         {renderTimelineChart(selectedDate, () => {}, true, m3PreviewData)}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex gap-4 justify-end">
+                    <button onClick={fetchPreview} disabled={submitting} className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-4 rounded-xl font-bold transition-all w-1/3 shadow">
+                      {submitting ? '...' : 'TẠO PREVIEW'}
+                    </button>
+                    <button onClick={saveAutoSchedule} disabled={submitting || m3PreviewData.length === 0} className={`px-8 py-4 rounded-xl font-black text-lg transition-all w-2/3 shadow-[0_0_15px_rgba(168,85,247,0.3)] ${m3PreviewData.length > 0 ? 'bg-purple-600 hover:bg-purple-500 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`}>
+                      {submitting ? 'Đang lưu...' : 'LƯU LỊCH TRÌNH VÀO HỆ THỐNG'}
                     </button>
                   </div>
                 </div>
