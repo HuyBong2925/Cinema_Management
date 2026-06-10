@@ -479,7 +479,7 @@ def cancel_my_pending_orders(showtime_name=None):
         filters = {
             "customer": frappe.session.user,
             "payment_status": "Pending",
-            "docstatus": 1,
+            "docstatus": 0,
         }
 
         orders = frappe.get_all("Order", filters=filters, fields=["name"])

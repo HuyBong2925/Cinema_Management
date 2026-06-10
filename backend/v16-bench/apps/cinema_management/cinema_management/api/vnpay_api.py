@@ -207,6 +207,28 @@ def vnpay_return():
             }
         else:
             # Thanh toán thất bại hoặc bị hủy
+            if order.payment_status == "Pending":
+                order.payment_status = "Cancelled"
+                order.save(ignore_permissions=True)
+                
+                # Giải phóng ghế
+                for t in order.tickets:
+                    st_seat = frappe.get_doc("Showtime Seat", t.showtime_seat)
+                    st_seat.status = "Empty"
+                    st_seat.locked_by_user = None
+                    st_seat.save(ignore_permissions=True)
+                    
+                    frappe.publish_realtime(
+                        event="seat_status_changed",
+                        message={
+                            "showtime": st_seat.showtime,
+                            "seat_id": t.showtime_seat,
+                            "status": "Empty"
+                        },
+                        room=f"task_progress:showtime_{st_seat.showtime}"
+                    )
+                frappe.db.commit()
+
             return {
                 "status": "error",
                 "message": f"Thanh toán thất bại. Mã lỗi: {vnp_ResponseCode}",
