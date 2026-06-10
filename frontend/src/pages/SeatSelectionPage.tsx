@@ -47,7 +47,7 @@ const SeatSelectionPage: React.FC = () => {
     loadSeats();
     
     // Socket.io connection - direct to Frappe Socket.IO port
-    const socket = io('http://localhost:9000/cinema.localhost', { 
+    const socket = io(`http://${window.location.hostname}:9000/cinema.localhost`, { 
       path: '/socket.io', 
       withCredentials: true 
     });

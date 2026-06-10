@@ -25,7 +25,7 @@ const PosTicketingPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const socket = io('http://localhost:9000/cinema.localhost', { 
+    const socket = io(`http://${window.location.hostname}:9000/cinema.localhost`, { 
       path: '/socket.io', 
       withCredentials: true 
     });
