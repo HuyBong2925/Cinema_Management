@@ -7,6 +7,8 @@ const AdminRoomsPage: React.FC = () => {
   
   // Modal state
   const [showModal, setShowModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editRoomId, setEditRoomId] = useState('');
   const [submitting, setSubmitting] = useState(false);
   
   // Layout modal state
@@ -108,6 +110,32 @@ const AdminRoomsPage: React.FC = () => {
       setRoomName('');
       setTotalRows(10);
       setSeatsPerRow(10);
+      fetchRooms();
+    } catch (err: any) {
+      alert("Lỗi: " + (err.response?.data?.message || err.message));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleEditRoom = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!roomName) return alert('Vui lòng nhập tên phòng chiếu!');
+    
+    setSubmitting(true);
+    try {
+      const payload = {
+        room_id: editRoomId,
+        room_name: roomName,
+        screen_type: screenType
+      };
+      
+      const res: any = await api.post('/api/method/cinema_management.api.admin_api.update_cinema_room', { payload: JSON.stringify(payload) });
+      alert(res.message);
+      
+      setShowEditModal(false);
+      setRoomName('');
+      setEditRoomId('');
       fetchRooms();
     } catch (err: any) {
       alert("Lỗi: " + (err.response?.data?.message || err.message));
@@ -219,6 +247,19 @@ const AdminRoomsPage: React.FC = () => {
                 }`}>
                   {r.screen_type || '2D'}
                 </span>
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setEditRoomId(r.name);
+                    setRoomName(r.room_name || r.name);
+                    setScreenType(r.screen_type || '2D');
+                    setShowEditModal(true);
+                  }}
+                  className="bg-blue-900/30 hover:bg-blue-600 text-blue-400 hover:text-white px-2 py-1 rounded transition-colors text-xs border border-blue-900/50 hover:border-blue-600 shadow-sm"
+                  title="Sửa phòng chiếu"
+                >
+                  ✎
+                </button>
                 <button 
                   onClick={(e) => handleDeleteRoom(e, r.name)}
                   className="bg-red-900/30 hover:bg-red-600 text-red-400 hover:text-white px-2 py-1 rounded transition-colors text-xs border border-red-900/50 hover:border-red-600 shadow-sm"
@@ -372,6 +413,48 @@ const AdminRoomsPage: React.FC = () => {
                 </button>
                 <button type="submit" disabled={submitting} className="bg-cinemaAccent hover:bg-yellow-400 text-black px-6 py-3 rounded-lg font-black transition-colors">
                   {submitting ? 'Đang tạo phòng và ghế...' : 'Xác Nhận Tạo'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL SỬA PHÒNG CHIẾU */}
+      {showEditModal && (
+        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-[60]">
+          <div className="bg-gray-900 border border-gray-700 p-8 rounded-2xl max-w-md w-full shadow-2xl">
+            <h2 className="text-2xl font-bold mb-6 text-white">Sửa Thông Tin Phòng</h2>
+            
+            <form onSubmit={handleEditRoom} className="flex flex-col gap-5">
+              <div>
+                <label className="block text-gray-400 text-sm mb-2 font-bold">Tên phòng chiếu</label>
+                <input 
+                  type="text" required 
+                  placeholder="VD: Phòng 1, Phòng IMAX..."
+                  value={roomName} onChange={e => setRoomName(e.target.value)} 
+                  className="w-full bg-black border border-gray-700 p-3 rounded-lg text-white focus:border-cinemaAccent outline-none transition-colors" 
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-400 text-sm mb-2 font-bold">Loại màn hình</label>
+                <select 
+                  value={screenType} onChange={e => setScreenType(e.target.value)} 
+                  className="w-full bg-black border border-gray-700 p-3 rounded-lg text-white focus:border-cinemaAccent outline-none transition-colors"
+                >
+                  <option value="2D">2D Tiêu Chuẩn</option>
+                  <option value="3D">3D Cao Cấp</option>
+                  <option value="IMAX">IMAX Màn Hình Siêu Lớn</option>
+                </select>
+              </div>
+
+              <div className="flex justify-end gap-3 mt-4">
+                <button type="button" onClick={() => setShowEditModal(false)} className="px-6 py-3 rounded-lg text-gray-400 hover:text-white font-bold transition-colors">
+                  Hủy
+                </button>
+                <button type="submit" disabled={submitting} className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-black transition-colors">
+                  {submitting ? 'Đang lưu...' : 'Lưu Thay Đổi'}
                 </button>
               </div>
             </form>

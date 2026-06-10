@@ -1034,6 +1034,48 @@ def create_cinema_room(payload):
 
 
 @frappe.whitelist()
+def update_cinema_room(payload):
+    """
+    Cập nhật thông tin phòng chiếu (Tên, định dạng)
+    """
+    import json
+
+    try:
+        data = json.loads(payload) if isinstance(payload, str) else payload
+        room_id = data.get("room_id")
+        room_name = data.get("room_name")
+        screen_type = data.get("screen_type")
+
+        if not room_id or not room_name:
+            frappe.throw("Thiếu thông tin phòng chiếu!")
+
+        doc = frappe.get_doc("Cinema Room", room_id)
+        doc.room_name = room_name
+        if screen_type:
+            doc.screen_type = screen_type
+
+        # Ensure the linked Cinema exists, otherwise re-assign
+        if not frappe.db.exists("Cinema", doc.cinema):
+            cinema = frappe.get_all("Cinema", limit=1)
+            if not cinema:
+                c = frappe.new_doc("Cinema")
+                c.cinema_name = "Cinemasys Default"
+                c.insert(ignore_permissions=True)
+                doc.cinema = c.name
+            else:
+                doc.cinema = cinema[0].name
+
+        doc.save(ignore_permissions=True)
+
+        return {"status": "success", "message": "Cập nhật phòng chiếu thành công!"}
+    except Exception as e:
+        frappe.log_error(
+            message=frappe.get_traceback(), title="Cinema API - update_cinema_room"
+        )
+        frappe.throw(str(e))
+
+
+@frappe.whitelist()
 def delete_cinema_room(room_name):
     """
     Xóa một phòng chiếu
